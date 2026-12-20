@@ -1,0 +1,28 @@
+{
+  "feature": "minecraft:ore_redstone",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 56
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:trapezoid",
+        "min_inclusive": {
+          "absolute": -288
+        },
+        "max_inclusive": {
+          "absolute": -32
+        },
+        "plateau": 192
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

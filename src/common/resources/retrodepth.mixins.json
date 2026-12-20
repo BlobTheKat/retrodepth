@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "com.retrodepth.mixin",
+	"compatibilityLevel": "JAVA_${java}",
+	"mixins": [
+		${mixins}
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

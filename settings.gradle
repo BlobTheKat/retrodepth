@@ -1,0 +1,25 @@
+pluginManagement {
+	repositories {
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+		}
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
+
+plugins {
+	// Downloads the Java versions that are needed to build, if they are not installed.
+	id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+// Should match the mod id
+rootProject.name = 'retrodepth'
+
+// One project for each jar. What it is built from is defined in versions/<name>/gradle.properties.
+for (name in ['1.20.1', '1.21.1', '1.21.11', '26.1', '26.4']) {
+	include name
+	project(":$name").projectDir = file("versions/$name")
+	project(":$name").buildFileName = '../version.gradle'
+}

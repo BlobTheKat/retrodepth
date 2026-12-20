@@ -1,0 +1,51 @@
+{
+  "feature": "minecraft:ore_gravel_nether",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 2
+    },
+    {
+      "type": "minecraft:count",
+      "count": 2
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:weighted_list",
+        "distribution": [
+          {
+            "data": {
+              "type": "minecraft:uniform",
+              "max_inclusive": {
+                "absolute": 41
+              },
+              "min_inclusive": {
+                "absolute": 5
+              }
+            },
+            "weight": 1
+          },
+          {
+            "data": {
+              "type": "minecraft:uniform",
+              "max_inclusive": {
+                "absolute": -471
+              },
+              "min_inclusive": {
+                "absolute": -507
+              }
+            },
+            "weight": 1
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 96251333,
+    "separation": 12,
+    "spacing": 34
+  },
+  "structures": [
+    {
+      "structure": "tallworld:trial_chambers_deep_2",
+      "weight": 1
+    }
+  ]
+}

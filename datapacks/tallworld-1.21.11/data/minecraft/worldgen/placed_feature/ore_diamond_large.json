@@ -1,0 +1,40 @@
+{
+  "feature": "minecraft:ore_diamond_large",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": {
+        "type": "minecraft:weighted_list",
+        "distribution": [
+          {
+            "weight": 3,
+            "data": 1
+          },
+          {
+            "weight": 5,
+            "data": 0
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:trapezoid",
+        "min_inclusive": {
+          "absolute": -336
+        },
+        "max_inclusive": {
+          "absolute": 16
+        },
+        "plateau": 192
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

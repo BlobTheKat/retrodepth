@@ -1,0 +1,5 @@
+// Loom needs a different plugin for Minecraft versions that are obfuscated (before 26.1). See versions/version.gradle.
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
+}

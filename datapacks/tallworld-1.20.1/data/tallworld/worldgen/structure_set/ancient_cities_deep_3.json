@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 23083241,
+    "separation": 8,
+    "spacing": 24,
+    "frequency": 0.35
+  },
+  "structures": [
+    {
+      "structure": "tallworld:ancient_city_deep_3",
+      "weight": 1
+    }
+  ]
+}

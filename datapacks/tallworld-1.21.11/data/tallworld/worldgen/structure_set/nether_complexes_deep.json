@@ -1,0 +1,18 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 51840923,
+    "separation": 4,
+    "spacing": 27
+  },
+  "structures": [
+    {
+      "structure": "tallworld:fortress_deep",
+      "weight": 2
+    },
+    {
+      "structure": "tallworld:bastion_remnant_deep",
+      "weight": 3
+    }
+  ]
+}

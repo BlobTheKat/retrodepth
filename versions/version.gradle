@@ -1,0 +1,77 @@
+// Shared by all projects in this folder. Each of them builds the jar for one or more Minecraft versions from the folders
+// in src that are listed in its gradle.properties.
+def obfuscated = minecraft_version.startsWith('1.')
+apply plugin: obfuscated ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
+
+def sourceFolders = source_folders.split(' ').collect { rootProject.file("src/$it") }
+version = "${rootProject.version}+$name"
+base.archivesName = 'retrodepth'
+
+sourceSets.main {
+	java.srcDirs = sourceFolders.collect { new File(it, 'java') }
+	resources.srcDirs = sourceFolders.collect { new File(it, 'resources') }
+}
+
+loom {
+	accessWidenerPath = sourceFolders.collect { new File(it, 'resources/retrodepth.accesswidener') }.find { it.exists() }
+
+	if (project.hasProperty('run_dir')) {
+		runs.configureEach {
+			runDir = project.property('run_dir')
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:$minecraft_version"
+	if (obfuscated) {
+		mappings loom.officialMojangMappings()
+	}
+
+	// Fabric API. This is technically optional, but you probably want it anyway.
+	def mod = obfuscated ? 'modImplementation' : 'implementation'
+	add mod, "net.fabricmc:fabric-loader:$loader_version"
+	add mod, "net.fabricmc.fabric-api:fabric-api:$fabric_api_version"
+
+	// Older Minecraft versions do not include these annotations. They are not needed at runtime.
+	compileOnly 'org.jspecify:jspecify:1.0.0'
+}
+
+java {
+	toolchain.languageVersion = JavaLanguageVersion.of(Math.max(java_version as int, 21))
+	withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = java_version as int
+	options.encoding = 'UTF-8'
+}
+
+processResources {
+	// Every class in the mixin packages of the used folders is a mixin.
+	def mixins = sourceFolders.collectMany { folder ->
+		(new File(folder, 'java/com/retrodepth/mixin').listFiles() ?: []).collect { it.name - '.java' }
+	}.sort()
+	def values = [
+		version: project.version.toString(),
+		minecraft: minecraft_dependency,
+		java: java_version,
+		mixins: mixins.collect { "\"$it\"" }.join(',\n\t\t')
+	]
+	inputs.properties values
+
+	filesMatching(['fabric.mod.json', 'retrodepth.mixins.json']) {
+		expand values
+	}
+}
+
+tasks.named('jar') {
+	from(rootProject.file('LICENSE')) {
+		rename { "${it}_retrodepth" }
+	}
+}
+
+// Collect the finished jars of all versions in one place.
+tasks.named(obfuscated ? 'remapJar' : 'jar') {
+	destinationDirectory = rootProject.layout.buildDirectory.dir('libs')
+}

@@ -1,0 +1,22 @@
+{
+  "pack": {
+    "pack_format": 15,
+    "description": [
+      {
+        "text": "Tallworld",
+        "color": "#6cc24a",
+        "bold": true
+      },
+      {
+        "text": " for 1.20.1\n",
+        "color": "white",
+        "bold": false
+      },
+      {
+        "text": "All dimensions 1024 blocks tall",
+        "color": "gray",
+        "bold": false
+      }
+    ]
+  }
+}
