@@ -75,9 +75,9 @@ Both can also be written with a namespace, as `retrodepth:lava_level` and `retro
 
 `roof_level` tells the mod where the roof is, but does not move it. The terrain itself has to end at the same height, so set `min_y` and `height` under `noise` to match.
 
-### Nether fortresses
+### Structure heights
 
-Minecraft always places fortresses between Y 48 and 70, so a deeper nether has none further down. The mod adds an optional field to structures of type `minecraft:fortress` (`data/<namespace>/worldgen/structure/<name>.json`):
+Minecraft has fixed heights for some structures, so a deeper or taller dimension gets none of them further down. The mod adds an optional field to two types of structure (`data/<namespace>/worldgen/structure/<name>.json`):
 
 ```json
 {
@@ -89,9 +89,14 @@ Minecraft always places fortresses between Y 48 and 70, so a deeper nether has n
 }
 ```
 
-The example only shows the relevant fields. Each fortress is placed at a random height within the range. The namespaced form is `retrodepth:height_range`. Without the field, fortresses stay at their vanilla height.
+The example only shows the relevant fields. The namespaced form is `retrodepth:height_range`. Without the field, structures are placed as in vanilla.
 
-To get fortresses in the depths as well as the usual ones, add a new structure with its own structure set instead of changing `minecraft:fortress`.
+| Type | In vanilla | With `height_range` |
+| --- | --- | --- |
+| `minecraft:fortress` | Between Y 48 and 70 | At a random height within the range |
+| `minecraft:end_city` | On the highest ground, if that is at Y 60 or above, so never on ground with more land above it | On the highest ground within the range, if there is any |
+
+To get structures at a new height as well as the usual ones, add a new structure with its own structure set instead of changing the vanilla one.
 
 ### Density functions from 26.4
 
@@ -136,6 +141,7 @@ They all generate the same world, apart from what Minecraft itself changed. The 
 - **Leave room above the roof.** Builds that would end up above the top of the world are removed, with a warning in the log.
 - **Some coordinates are not updated** when the roof moves, such as those of lodestone compasses and in command blocks.
 - **Keep the mod installed** once you have raised a roof. If the world is saved without it, entities and players can be moved a second time.
+- **End spikes** no longer reach down to the bottom of a deeper end. The shortest one starts at Y 0 as in vanilla, the tallest at Y -24, and the others in proportion to their height.
 - **Worlds from before 1.18** have not been tested.
 
 ## Building
