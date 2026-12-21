@@ -93,6 +93,19 @@ The example only shows the relevant fields. Each fortress is placed at a random 
 
 To get fortresses in the depths as well as the usual ones, add a new structure with its own structure set instead of changing `minecraft:fortress`.
 
+### Density functions from 26.4
+
+Minecraft 26.4 added density functions that older versions do not have. The mod adds them to those versions, in its own namespace, so that a datapack for an older version can use them. They read and work like the ones in 26.4:
+
+| Density function | In 26.4 |
+| --- | --- |
+| `retrodepth:domain_warp` | `minecraft:domain_warp` |
+| `retrodepth:slice` | `minecraft:slice` |
+| `retrodepth:distance_to_point` | `minecraft:distance_to_point` |
+| `retrodepth:end_outer_islands` | `minecraft:end_outer_islands` |
+
+Interpolation and caches inside the input of `retrodepth:domain_warp` are not used: the input is sampled directly at the moved positions. A datapack that uses these needs the mod, as Minecraft cannot load it otherwise.
+
 ## Included datapack
 
 The included datapack, [Tallworld](datapacks), makes every dimension 1024 blocks tall and fills the new depths with caves, ores and structures. It uses all of the settings above:
