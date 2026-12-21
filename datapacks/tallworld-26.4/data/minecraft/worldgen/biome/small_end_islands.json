@@ -28,7 +28,9 @@
   },
   "features": [
     [
-      "minecraft:end_island_decorated"
+      "minecraft:end_island_decorated",
+      "tallworld:end_island_decorated_below",
+      "tallworld:end_island_decorated_above"
     ]
   ],
   "has_precipitation": false,

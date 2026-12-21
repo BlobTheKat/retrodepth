@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:mul",
+  "argument1": {
+    "type": "minecraft:clamp",
+    "input": {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "retrodepth:slice",
+        "axis": "y",
+        "coordinate": 0,
+        "input": {
+          "type": "retrodepth:distance_to_point",
+          "metric": "euclidean",
+          "point": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "argument2": -1088.0
+    },
+    "min": -128.0,
+    "max": 0.0
+  },
+  "argument2": 0.010986328125
+}

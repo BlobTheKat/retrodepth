@@ -9,8 +9,8 @@
   "disable_mob_generation": true,
   "legacy_random_source": true,
   "noise": {
-    "height": 128,
-    "min_y": 0,
+    "height": 576,
+    "min_y": -224,
     "size_horizontal": 2,
     "size_vertical": 1
   },
@@ -19,9 +19,23 @@
     "continents": 0.0,
     "depth": 0.0,
     "erosion": {
-      "type": "minecraft:cache_2d",
-      "argument": {
-        "type": "minecraft:end_islands"
+      "type": "minecraft:range_choice",
+      "input": "minecraft:y",
+      "min_inclusive": -256.0,
+      "max_exclusive": -48.0,
+      "when_in_range": "tallworld:end/outer_islands_below",
+      "when_out_of_range": {
+        "type": "minecraft:range_choice",
+        "input": "minecraft:y",
+        "min_inclusive": -48.0,
+        "max_exclusive": 176.0,
+        "when_in_range": {
+          "type": "minecraft:cache_2d",
+          "argument": {
+            "type": "minecraft:end_islands"
+          }
+        },
+        "when_out_of_range": "tallworld:end/outer_islands_above"
       }
     },
     "final_density": {
@@ -34,39 +48,32 @@
           "argument": {
             "type": "minecraft:blend_density",
             "argument": {
-              "type": "minecraft:add",
-              "argument1": -0.234375,
-              "argument2": {
-                "type": "minecraft:mul",
-                "argument1": {
-                  "type": "minecraft:y_clamped_gradient",
-                  "from_value": 0.0,
-                  "from_y": 4,
-                  "to_value": 1.0,
-                  "to_y": 32
-                },
-                "argument2": {
-                  "type": "minecraft:add",
-                  "argument1": 0.234375,
-                  "argument2": {
-                    "type": "minecraft:add",
-                    "argument1": -23.4375,
-                    "argument2": {
-                      "type": "minecraft:mul",
-                      "argument1": {
-                        "type": "minecraft:y_clamped_gradient",
-                        "from_value": 1.0,
-                        "from_y": 56,
-                        "to_value": 0.0,
-                        "to_y": 312
-                      },
-                      "argument2": {
-                        "type": "minecraft:add",
-                        "argument1": 23.4375,
-                        "argument2": "minecraft:end/sloped_cheese"
-                      }
-                    }
-                  }
+              "type": "minecraft:range_choice",
+              "input": "minecraft:y",
+              "min_inclusive": -224.0,
+              "max_exclusive": -95.0,
+              "when_in_range": {
+                "type": "retrodepth:domain_warp",
+                "input": "tallworld:end/islands_below",
+                "offset_y": 224.0
+              },
+              "when_out_of_range": {
+                "type": "minecraft:range_choice",
+                "input": "minecraft:y",
+                "min_inclusive": 0.0,
+                "max_exclusive": 129.0,
+                "when_in_range": "tallworld:end/islands",
+                "when_out_of_range": {
+                  "type": "minecraft:range_choice",
+                  "input": "minecraft:y",
+                  "min_inclusive": 224.0,
+                  "max_exclusive": 353.0,
+                  "when_in_range": {
+                    "type": "retrodepth:domain_warp",
+                    "input": "tallworld:end/islands_above",
+                    "offset_y": -224.0
+                  },
+                  "when_out_of_range": -1.0
                 }
               }
             }

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:mul",
+  "left": {
+    "type": "minecraft:clamp",
+    "input": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:slice",
+        "axis": "y",
+        "coordinate": 0,
+        "input": {
+          "type": "minecraft:distance_to_point",
+          "metric": "euclidean",
+          "point": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "right": -1088.0
+    },
+    "min": -128.0,
+    "max": 0.0
+  },
+  "right": 0.010986328125
+}

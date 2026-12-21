@@ -39,7 +39,9 @@
     [],
     [],
     [
-      "minecraft:chorus_plant"
+      "minecraft:chorus_plant",
+      "tallworld:chorus_plant_below",
+      "tallworld:chorus_plant_above"
     ]
   ],
   "has_precipitation": false,

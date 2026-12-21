@@ -3,9 +3,12 @@ package com.retrodepth.compat;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
+import com.retrodepth.Retrodepth;
+import com.retrodepth.worldgen.density.BackportedDensityFunctions;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NumericTag;
 import net.minecraft.nbt.StringTag;
@@ -13,10 +16,12 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.PalettedContainer;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
+import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.SurfaceRules;
 import net.minecraft.world.level.LevelHeightAccessor;
@@ -34,6 +39,15 @@ public final class Compat {
 	public static final String TERRAIN_STATUS = "minecraft:noise";
 
 	private Compat() {
+	}
+
+	/** Registers the density function types that this version does not have yet. */
+	public static void registerBackports() {
+		BackportedDensityFunctions.register();
+	}
+
+	public static void registerDensityFunctionType(String name, KeyDispatchDataCodec<? extends DensityFunction> codec) {
+		Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, Identifier.fromNamespaceAndPath(Retrodepth.MOD_ID, name), codec.codec());
 	}
 	public static int minY(LevelHeightAccessor level) {
 		return level.getMinY();

@@ -45,6 +45,10 @@ public final class Compat {
 
 	private Compat() {
 	}
+
+	/** Registers the density function types that this version does not have yet: it has them all. */
+	public static void registerBackports() {
+	}
 	public static int minY(LevelHeightAccessor level) {
 		return level.getMinY();
 	}

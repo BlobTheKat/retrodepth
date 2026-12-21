@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:add",
+  "left": {
+    "type": "minecraft:domain_warp",
+    "input": {
+      "type": "minecraft:end_outer_islands"
+    },
+    "offset_x": 1000000.0,
+    "offset_z": 1000000.0
+  },
+  "right": "tallworld:end/central_void"
+}
