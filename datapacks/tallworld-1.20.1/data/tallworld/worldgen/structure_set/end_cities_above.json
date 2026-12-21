@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 30387313,
+    "separation": 11,
+    "spacing": 20,
+    "spread_type": "triangular"
+  },
+  "structures": [
+    {
+      "structure": "tallworld:end_city_above",
+      "weight": 1
+    }
+  ]
+}

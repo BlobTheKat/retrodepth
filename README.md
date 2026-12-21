@@ -119,7 +119,7 @@ The included datapack, [Tallworld](datapacks), makes every dimension 1024 blocks
 | --- | --- | --- |
 | Overworld | Y -256 to 768 | Starts at Y -256, with lava below -236 |
 | Nether | Y -512 to 512 | Starts at Y -512, with the roof still at 128 |
-| End | Y -256 to 768 | Three layers of islands: the vanilla End at Y 0 to 128, and one 224 blocks below and above it, each with its own outer islands and no main island |
+| End | Y -256 to 768 | Three layers of islands: the vanilla End at Y 0 to 128, and one 224 blocks below and above it, each with its own outer islands, end cities and no main island |
 
 To use it, copy the folder for your Minecraft version into the `datapacks` folder of your world:
 
